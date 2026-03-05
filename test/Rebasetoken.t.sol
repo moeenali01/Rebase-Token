@@ -243,9 +243,7 @@ contract RebaseTokenTest is Test {
         assertGt(userBalanceAfterOneDay, userBalanceAfterTwoHours, "Balance should increase after 1 day");
 
         // Linear interest means equal increments per equal time period (within rounding)
-        assertApproxEqAbs(
-            userBalanceAfterTwoHours - userBalanceAfterOneHour, userBalanceAfterOneHour - userBalance, 1
-        );
+        assertApproxEqAbs(userBalanceAfterTwoHours - userBalanceAfterOneHour, userBalanceAfterOneHour - userBalance, 1);
 
         vm.stopPrank();
     }
@@ -584,9 +582,7 @@ contract RebaseTokenTest is Test {
         uint256 recipientBalanceAfter = rebaseToken.balanceOf(recipient);
 
         assertGt(userBalanceAfter, userBalanceAtTransfer, "Sender should accrue interest post-transfer");
-        assertGt(
-            recipientBalanceAfter, recipientBalanceAtTransfer, "Recipient should accrue interest post-transfer"
-        );
+        assertGt(recipientBalanceAfter, recipientBalanceAtTransfer, "Recipient should accrue interest post-transfer");
     }
 
     /// @notice transferFrom works correctly with proper approval
@@ -709,9 +705,7 @@ contract RebaseTokenTest is Test {
         rebaseToken.transfer(bob, 1e18);
 
         assertEq(
-            rebaseToken.getUserInterestRate(bob),
-            3e10,
-            "Bob's rate should stay at 3e10 since he already held tokens"
+            rebaseToken.getUserInterestRate(bob), 3e10, "Bob's rate should stay at 3e10 since he already held tokens"
         );
         assertEq(rebaseToken.getUserInterestRate(alice), 5e10, "Alice's rate should remain 5e10");
 
@@ -921,13 +915,12 @@ contract RebaseTokenTest is Test {
         vm.stopPrank();
 
         vm.warp(block.timestamp + 365 days);
-        assertEq(
-            rebaseToken.balanceOf(user), 1e18, "Zero rate should produce no interest accrual for new depositors"
-        );
+        assertEq(rebaseToken.balanceOf(user), 1e18, "Zero rate should produce no interest accrual for new depositors");
     }
 }
 
 /// @notice Helper contract that rejects ETH — used to test Vault__RedeemFailed
 contract ETHRejecter {
     // No receive() or fallback() — any ETH sent here will revert
-}
+
+    }
